@@ -4,7 +4,7 @@ title: Wickra Impact — slippage measured, not guessed
 titleTemplate: false
 
 hero:
-  name: "Wickra Impact"
+  name: "Wickra Impact "
   text: "The backtester that knows you moved the market."
   tagline: "Agent-based fills on the real historical L2 order book — your order is walked through recorded liquidity level by level, so slippage is measured, not guessed. Deterministic and byte-identical across ten languages."
   image:
