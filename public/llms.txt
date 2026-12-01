@@ -13,3 +13,22 @@ Wickra Impact inherits the wickra-backtest engine 1:1 (its StrategySpec, RunRequ
 ## Ecosystem
 - [Wickra](https://wickra.org): The core streaming-indicator library the ecosystem is built on.
 - [Docs](https://docs.wickra.org): Documentation for the Wickra core.
+
+## Pages
+
+- [Demo](https://impact.wickra.org/demo): the indicator core running in the browser.
+- [Benchmarks](https://impact.wickra.org/benchmarks): measured cost, with the commands that reproduce it.
+- [About](https://impact.wickra.org/about): what it is, who it is for, how it is built.
+- [Wickra Impact for Rust](https://impact.wickra.org/api/rust): install line and a first example.
+- [Wickra Impact for Python](https://impact.wickra.org/api/python): install line and a first example.
+- [Wickra Impact for Node.js](https://impact.wickra.org/api/node): install line and a first example.
+- [Wickra Impact for WebAssembly](https://impact.wickra.org/api/wasm): install line and a first example.
+- [Wickra Impact for C and C++](https://impact.wickra.org/api/c): install line and a first example.
+- [Wickra Impact for C#](https://impact.wickra.org/api/csharp): install line and a first example.
+- [Wickra Impact for Go](https://impact.wickra.org/api/go): install line and a first example.
+- [Wickra Impact for Java](https://impact.wickra.org/api/java): install line and a first example.
+- [Wickra Impact for R](https://impact.wickra.org/api/r): install line and a first example.
+
+## Ecosystem
+
+- [Wickra ecosystem](https://wickra.org/llms.txt): the core library, its documentation and all products built on it.
