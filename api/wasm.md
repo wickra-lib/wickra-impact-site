@@ -27,7 +27,7 @@ console.log(report.stats)
 ```
 
 A given request yields a report byte-identical to the native build. See the
-[live demo](/demo) for the Wickra core running in your browser.
+[live demo](https://live.wickra.org) for the Wickra core running in your browser.
 
 ## More
 

@@ -31,13 +31,13 @@ C, C++, C#, Go, Java and R. The same impact-aware run executes identically anywh
 
 ## Open source
 
-Released under the **MIT OR Apache-2.0** license — permissive, OSI-approved, free
-for any use including commercial. Source, issues and releases on
-[GitHub](https://github.com/wickra-lib/wickra-impact).
+The fill engine and the `wickra-impact` command line are developed in
+[wickra-lib/wickra-impact](https://github.com/wickra-lib/wickra-impact). License:
+[MIT](https://github.com/wickra-lib/wickra-impact/blob/main/LICENSE-MIT) or
+[Apache-2.0](https://github.com/wickra-lib/wickra-impact/blob/main/LICENSE-APACHE).
 
 ## Disclaimer
 
-Wickra Impact is a software library, **not** a trading system, and is provided
-**as-is with no warranty**. An impact-aware backtest is a simulation over historical
-data, not financial advice, and does not guarantee future execution. Use it at your
-own risk.
+An impact-aware backtest is still a simulation over a recorded book; a real venue can
+answer the same order differently.
+The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.

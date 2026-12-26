@@ -38,7 +38,7 @@ features:
     details: "A strategy's signals draw on any of the 495 indicators the backtest registry resolves, exactly as a plain backtest would — Impact changes only how the orders fill, not what they see."
   - icon: 🌐
     title: Ten languages, one report
-    details: "The core is a JSON-over-C-ABI data API (Impact::command_json) in Rust, Python, Node.js, WASM, C, C++, C#, Go, Java and R. A developer in any language gets the same impact-aware report."
+    details: "Send set_spec, then run with the candles and the recorded books: Impact::command_json returns the impact-aware report, the same bytes from Python, Go or R as from Rust."
   - icon: 🧪
     title: Deterministic, proven
     details: A given request produces the byte-identical report in every binding, pinned by a golden corpus replayed through each binding in CI — the exact cross-language golden invariant.
@@ -149,5 +149,5 @@ the 495 indicators its registry resolves from [`wickra-core`](https://github.com
 changes only how orders fill — so a strategy sees exactly the same numbers, but
 pays the slippage it would really have paid.
 
-> Wickra Impact is a software library, not a trading system, and comes with no
-> warranty — a backtest is not financial advice. Use at your own risk.
+> A walked book is the liquidity that was there, not the liquidity that will be.
+> The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.
