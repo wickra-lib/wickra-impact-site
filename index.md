@@ -48,7 +48,7 @@ features:
 const installTabs = [
   { label: 'Python', lang: 'bash', code: 'pip install wickra-impact' },
   { label: 'Node',   lang: 'bash', code: 'npm install wickra-impact' },
-  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-impact' },
+  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-impact-core' },
   { label: 'WASM',   lang: 'bash', code: 'npm install wickra-impact-wasm' },
   { label: 'C',      lang: 'bash', code: '# prebuilt header + library from GitHub releases:\n# github.com/wickra-lib/wickra-impact/releases' },
   { label: 'C#',     lang: 'bash', code: 'dotnet add package Wickra.Impact' },
@@ -71,9 +71,19 @@ spec = json.dumps({
 })
 
 impact = Impact(spec)
-data = {"IMPACT": [{"time": 0, "open": 100, "high": 101, "low": 99, "close": 100, "volume": 1000}]}
+data = {
+    "candles": [
+        {"time": 0, "open": 100, "high": 100, "low": 100, "close": 100, "volume": 1000},
+        {"time": 3600, "open": 100, "high": 103, "low": 100, "close": 102, "volume": 1000},
+    ],
+    "books": [  # one per candle; the order meets the second
+        {"bids": [{"price": 99.9, "size": 100}], "asks": [{"price": 100.1, "size": 100}]},
+        {"bids": [{"price": 99.9, "size": 100}],
+         "asks": [{"price": 100.1, "size": 3}, {"price": 100.3, "size": 3}, {"price": 100.8, "size": 4}]},
+    ],
+}
 report = json.loads(impact.command(json.dumps({"cmd": "run", "data": data})))
-print(report["stats"])  # carries the market impact a naive backtest hides`
+print(report["impact_stats"])  # 44 basis points a naive backtest hides`
 
 const nodeCode = `import { Impact } from 'wickra-impact'
 
@@ -88,15 +98,25 @@ const spec = JSON.stringify({
 })
 
 const impact = new Impact(spec)
-const data = { IMPACT: [{ time: 0, open: 100, high: 101, low: 99, close: 100, volume: 1000 }] }
+const data = {
+  candles: [
+    { time: 0, open: 100, high: 100, low: 100, close: 100, volume: 1000 },
+    { time: 3600, open: 100, high: 103, low: 100, close: 102, volume: 1000 },
+  ],
+  books: [   // one per candle; the order meets the second
+    { bids: [{ price: 99.9, size: 100 }], asks: [{ price: 100.1, size: 100 }] },
+    { bids: [{ price: 99.9, size: 100 }],
+      asks: [{ price: 100.1, size: 3 }, { price: 100.3, size: 3 }, { price: 100.8, size: 4 }] },
+  ],
+}
 const report = JSON.parse(impact.command(JSON.stringify({ cmd: 'run', data })))
-console.log(report.stats)`
+console.log(report.impact_stats) // 44 basis points a naive backtest hides`
 
 const cliCode = `# Run an impact-aware backtest over recorded L2 book data:
-wickra-impact --spec impact.json --data ./data
+wickra-impact --spec impact.json --data run.json     # candles and books in one file
 
 # Raw ImpactReport JSON — the same bytes every binding returns:
-wickra-impact --spec impact.json --data ./data --format json`
+wickra-impact --spec impact.json --data run.json --format json`
 
 const snippetTabs = [
   { label: 'Python', lang: 'python',     code: pyCode },
@@ -116,8 +136,8 @@ to trade; the book model decides how the fill eats the recorded liquidity.
   "strategy": {
     "spec_version": 1, "symbol": "BTCUSDT", "timeframe": "1h",
     "indicators": { "ema": { "type": "Ema", "params": [20] } },
-    "entry": { "cross_above": ["close", "ema"] },
-    "exit":  { "cross_below": ["close", "ema"] },
+    "entry": { "cross_above": [{ "price": "close" }, "ema"] },
+    "exit":  { "cross_below": [{ "price": "close" }, "ema"] },
     "sizing": { "type": "fixed_qty", "qty": 5.0 },
     "execution": { "order_type": "market", "fill_timing": "next_open" }
   },

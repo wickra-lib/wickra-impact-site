@@ -29,7 +29,12 @@ func main() {
 	}
 	defer impact.Close()
 
-	data := `{"IMPACT":[{"time":0,"open":100,"high":101,"low":99,"close":100,"volume":1000}]}`
+	// Two candles and a book for each; the order meets the second one.
+	data := `{"candles":[{"time":0,"open":100,"high":100,"low":100,"close":100,"volume":1000},` +
+		`{"time":3600,"open":100,"high":103,"low":100,"close":102,"volume":1000}],` +
+		`"books":[{"bids":[{"price":99.9,"size":100}],"asks":[{"price":100.1,"size":100}]},` +
+		`{"bids":[{"price":99.9,"size":100}],"asks":[{"price":100.1,"size":3},` +
+		`{"price":100.3,"size":3},{"price":100.8,"size":4}]}]}`
 	report, err := impact.Command(`{"cmd":"run","data":` + data + `}`)
 	if err != nil {
 		panic(err)
