@@ -4,13 +4,12 @@ The WebAssembly build runs the same Rust core in the browser or any WASM runtime
 Construct an `Impact` from a JSON spec and drive it with `command(json) -> json`.
 
 ```bash
-npm install wickra-impact-wasm
+npm install wickra-impact-wasm    # a build for bundlers, ready on import
+# without a bundler, from the repository: wasm-pack build bindings/wasm --target web
 ```
 
 ```javascript
-import init, { Impact } from 'wickra-impact-wasm'
-
-await init() // fetches and instantiates the .wasm module
+import { Impact } from 'wickra-impact-wasm'
 
 const spec = JSON.stringify({
   strategy: { spec_version: 1, symbol: 'IMPACT', timeframe: '1h', indicators: {},
