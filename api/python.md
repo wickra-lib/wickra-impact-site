@@ -1,6 +1,6 @@
 # Python
 
-The Python package wraps the Rust core over the C ABI. Construct an `Impact` from a
+The Python package is a native extension over the Rust core. Construct an `Impact` from a
 JSON spec and drive it with `command(json) -> json`.
 
 ```bash
@@ -22,9 +22,19 @@ spec = json.dumps({
 })
 
 impact = Impact(spec)
-data = {"IMPACT": [{"time": 0, "open": 100, "high": 101, "low": 99, "close": 100, "volume": 1000}]}
+data = {
+    "candles": [
+        {"time": 0, "open": 100, "high": 100, "low": 100, "close": 100, "volume": 1000},
+        {"time": 3600, "open": 100, "high": 103, "low": 100, "close": 102, "volume": 1000},
+    ],
+    "books": [  # one per candle; the order meets the second
+        {"bids": [{"price": 99.9, "size": 100}], "asks": [{"price": 100.1, "size": 100}]},
+        {"bids": [{"price": 99.9, "size": 100}],
+         "asks": [{"price": 100.1, "size": 3}, {"price": 100.3, "size": 3}, {"price": 100.8, "size": 4}]},
+    ],
+}
 report = json.loads(impact.command(json.dumps({"cmd": "run", "data": data})))
-print(report["stats"])
+print(report["impact_stats"]["avg_slippage_bps"])  # 44.0
 ```
 
 ## More

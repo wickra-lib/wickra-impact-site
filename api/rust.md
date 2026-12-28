@@ -4,17 +4,18 @@ The native crate. Run an impact-aware backtest with `run`, or drive an `Impact`
 handle with the JSON command protocol every other binding uses.
 
 ```bash
-cargo add wickra-impact
+cargo add wickra-impact-core serde_json
 ```
 
 ```rust
-use impact_core::{run, ImpactSpec, RunData};
+use wickra_impact_core::{run, ImpactSpec, RunData};
 
 let spec = ImpactSpec::from_json(SPEC).expect("valid spec");
-let data = RunData::from_json(DATA).expect("valid data");
+// DATA: {"candles": [...], "books": [...]} with one book for each candle
+let data: RunData = serde_json::from_str(DATA).expect("valid data");
 
-let report = run(&spec, &data).expect("run");
-println!("{:?}", report.stats);
+let report = run(&data, &spec).expect("run");
+println!("{:?}", report.impact_stats);
 ```
 
 ## More

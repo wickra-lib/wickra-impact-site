@@ -3,13 +3,7 @@ title: Benchmarks
 description: "The headline figure is bars per second — the rate at which the engine runs one strategy signal and resolves the resulting market order against a recorded L2 order book, level…"
 ---
 
-# Benchmarks
-
-::: tip Looking for the indicator library's numbers?
-This page is about Wickra Impact. Wickra's own indicator benchmarks — the
-comparison against TA-Lib, talipp, pandas-ta and the other Rust TA crates —
-live at [wickra.org](https://wickra.org/benchmarks).
-:::
+# Wickra Impact benchmarks
 
 The headline figure is **bars per second** — the rate at which the engine runs
 one strategy signal and resolves the resulting market order against a recorded L2
@@ -39,5 +33,3 @@ the inherited signal/portfolio/metrics loop, not by the walk itself, so measurin
 market impact is effectively free over a naive backtest. Absolute numbers depend
 on the host; treat them as an order of magnitude (single-digit microseconds per
 bar) and reproduce locally for your hardware.
-
-The numbers above are the ones in the repository's [`BENCHMARKS.md`](https://github.com/wickra-lib/wickra-impact/blob/main/BENCHMARKS.md), measured with the commands it names.

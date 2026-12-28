@@ -4,12 +4,14 @@ title: Wickra Impact — slippage measured, not guessed
 titleTemplate: false
 
 hero:
-  name: "Wickra Impact"
+  name: "Wickra Impact "
   text: "The backtester that knows you moved the market."
   tagline: "Agent-based fills on the real historical L2 order book — your order is walked through recorded liquidity level by level, so slippage is measured, not guessed. Deterministic and byte-identical across ten languages."
   image:
     src: /wickra-mark.svg
     alt: Wickra Impact
+    width: 320
+    height: 320
   actions:
     - theme: brand
       text: View on GitHub
@@ -36,7 +38,7 @@ features:
     details: "A strategy's signals draw on any of the 495 indicators the backtest registry resolves, exactly as a plain backtest would — Impact changes only how the orders fill, not what they see."
   - icon: 🌐
     title: Ten languages, one report
-    details: "The core is a JSON-over-C-ABI data API (Impact::command_json) in Rust, Python, Node.js, WASM, C, C++, C#, Go, Java and R. A developer in any language gets the same impact-aware report."
+    details: "Send set_spec, then run with the candles and the recorded books: Impact::command_json returns the impact-aware report, the same bytes from Python, Go or R as from Rust."
   - icon: 🧪
     title: Deterministic, proven
     details: A given request produces the byte-identical report in every binding, pinned by a golden corpus replayed through each binding in CI — the exact cross-language golden invariant.
@@ -46,7 +48,7 @@ features:
 const installTabs = [
   { label: 'Python', lang: 'bash', code: 'pip install wickra-impact' },
   { label: 'Node',   lang: 'bash', code: 'npm install wickra-impact' },
-  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-impact' },
+  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-impact-core' },
   { label: 'WASM',   lang: 'bash', code: 'npm install wickra-impact-wasm' },
   { label: 'C',      lang: 'bash', code: '# prebuilt header + library from GitHub releases:\n# github.com/wickra-lib/wickra-impact/releases' },
   { label: 'C#',     lang: 'bash', code: 'dotnet add package Wickra.Impact' },
@@ -69,9 +71,19 @@ spec = json.dumps({
 })
 
 impact = Impact(spec)
-data = {"IMPACT": [{"time": 0, "open": 100, "high": 101, "low": 99, "close": 100, "volume": 1000}]}
+data = {
+    "candles": [
+        {"time": 0, "open": 100, "high": 100, "low": 100, "close": 100, "volume": 1000},
+        {"time": 3600, "open": 100, "high": 103, "low": 100, "close": 102, "volume": 1000},
+    ],
+    "books": [  # one per candle; the order meets the second
+        {"bids": [{"price": 99.9, "size": 100}], "asks": [{"price": 100.1, "size": 100}]},
+        {"bids": [{"price": 99.9, "size": 100}],
+         "asks": [{"price": 100.1, "size": 3}, {"price": 100.3, "size": 3}, {"price": 100.8, "size": 4}]},
+    ],
+}
 report = json.loads(impact.command(json.dumps({"cmd": "run", "data": data})))
-print(report["stats"])  # carries the market impact a naive backtest hides`
+print(report["impact_stats"])  # 44 basis points a naive backtest hides`
 
 const nodeCode = `import { Impact } from 'wickra-impact'
 
@@ -86,15 +98,25 @@ const spec = JSON.stringify({
 })
 
 const impact = new Impact(spec)
-const data = { IMPACT: [{ time: 0, open: 100, high: 101, low: 99, close: 100, volume: 1000 }] }
+const data = {
+  candles: [
+    { time: 0, open: 100, high: 100, low: 100, close: 100, volume: 1000 },
+    { time: 3600, open: 100, high: 103, low: 100, close: 102, volume: 1000 },
+  ],
+  books: [   // one per candle; the order meets the second
+    { bids: [{ price: 99.9, size: 100 }], asks: [{ price: 100.1, size: 100 }] },
+    { bids: [{ price: 99.9, size: 100 }],
+      asks: [{ price: 100.1, size: 3 }, { price: 100.3, size: 3 }, { price: 100.8, size: 4 }] },
+  ],
+}
 const report = JSON.parse(impact.command(JSON.stringify({ cmd: 'run', data })))
-console.log(report.stats)`
+console.log(report.impact_stats) // 44 basis points a naive backtest hides`
 
 const cliCode = `# Run an impact-aware backtest over recorded L2 book data:
-wickra-impact --spec impact.json --data ./data
+wickra-impact --spec impact.json --data run.json     # candles and books in one file
 
 # Raw ImpactReport JSON — the same bytes every binding returns:
-wickra-impact --spec impact.json --data ./data --format json`
+wickra-impact --spec impact.json --data run.json --format json`
 
 const snippetTabs = [
   { label: 'Python', lang: 'python',     code: pyCode },
@@ -114,8 +136,8 @@ to trade; the book model decides how the fill eats the recorded liquidity.
   "strategy": {
     "spec_version": 1, "symbol": "BTCUSDT", "timeframe": "1h",
     "indicators": { "ema": { "type": "Ema", "params": [20] } },
-    "entry": { "cross_above": ["close", "ema"] },
-    "exit":  { "cross_below": ["close", "ema"] },
+    "entry": { "cross_above": [{ "price": "close" }, "ema"] },
+    "exit":  { "cross_below": [{ "price": "close" }, "ema"] },
     "sizing": { "type": "fixed_qty", "qty": 5.0 },
     "execution": { "order_type": "market", "fill_timing": "next_open" }
   },
@@ -147,5 +169,5 @@ the 495 indicators its registry resolves from [`wickra-core`](https://github.com
 changes only how orders fill — so a strategy sees exactly the same numbers, but
 pays the slippage it would really have paid.
 
-> Wickra Impact is a software library, not a trading system, and comes with no
-> warranty — a backtest is not financial advice. Use at your own risk.
+> A walked book is the liquidity that was there, not the liquidity that will be.
+> The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.

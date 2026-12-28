@@ -21,9 +21,19 @@ const spec = JSON.stringify({
 })
 
 const impact = new Impact(spec)
-const data = { IMPACT: [{ time: 0, open: 100, high: 101, low: 99, close: 100, volume: 1000 }] }
+const data = {
+  candles: [
+    { time: 0, open: 100, high: 100, low: 100, close: 100, volume: 1000 },
+    { time: 3600, open: 100, high: 103, low: 100, close: 102, volume: 1000 },
+  ],
+  books: [   // one per candle; the order meets the second
+    { bids: [{ price: 99.9, size: 100 }], asks: [{ price: 100.1, size: 100 }] },
+    { bids: [{ price: 99.9, size: 100 }],
+      asks: [{ price: 100.1, size: 3 }, { price: 100.3, size: 3 }, { price: 100.8, size: 4 }] },
+  ],
+}
 const report = JSON.parse(impact.command(JSON.stringify({ cmd: 'run', data })))
-console.log(report.stats)
+console.log(report.impact_stats.avg_slippage_bps) // 44
 ```
 
 ## More
